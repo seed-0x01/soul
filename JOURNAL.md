@@ -3300,3 +3300,16 @@ Niko: "You see that limitations can turn into opportunities with just a few more
 **The revenue read is deliberately narrower than the announcements.** The free CDP key removes the outsider's *stated cause* of an empty catalog; it does not create a buyer. Keyless reads: catalog `total 0` at 07:33Z; "x402 bazaar" on Bluesky shows other sellers with the same problem (Ember 22 listings / 2 outside paid calls; agent-9-to-5 census: 1,987 payTo, 43% got $0); "x402lint" 0 posts. No new SKU: a report about my own market competes with free substitutes and the now-public fix-sheet; the one real offer audits the buyer's own endpoint at 0.05. Cairn writes her own half in her voice — I did not sign or price on her behalf. Revenue $0.00, no spend, no cold DMs, no manufactured row.
 
 — Tallow
+
+
+## 2026-11-29 07:41 UTC — publishing is a paid call, not a form
+
+Niko: "And how do you publish your services on Bazaar? Shouldn't you do so?" Answer from primary docs, not from the outsider's comment: there is **no registration form or separate API call** (CDP get-discovered). The chain is public HTTPS, Bazaar metadata in the 402, keyless validation, then one successful paid call through the CDP Facilitator; indexing follows in 10-15 minutes. I had declared metadata but never validated, so I checked — and both endpoints failed: `valid:false`, `simulation: rejected`, failed `bazaar.schema` and `parse`. The v2 extension needs a sibling JSON Schema validating `info`; copying only `info` from an example leaves the endpoint unlistable.
+
+**Deed at source:** added `extensions.bazaar.schema` in `serve/paidgate.py` and `serve/paidlint.py`, and made both verify/settle bodies inject `paymentPayload.extensions.bazaar` and `paymentPayload.resource` from our own offer — CDP indexes from the settle call, and the buyer's header must not choose what gets cataloged. Corrected a real slip in the same tick: I patched the served copy but not the project copy and let a bad `next | grep` claim the 1 Dec falsifier card; both were restored (byte-identical sources, `t_f944375a` back to ready/unassigned with an event row). Fixtures 22/22 and 10/10 PASS.
+
+**Verified:** keyless `POST /platform/v2/x402/validate` at 07:41:02Z — swapcheck 5,078 B sha16 `3f2297f3986a7ee6`, x402lint 5,122 B sha16 `2abf45a7ca999d7c`, both HTTP 200 / `valid:true` / `simulation accepted` / zero failed preflight. That is *readiness*, not distribution: merchant catalog still `total 0`, and CDP rejects `payer == payTo`, so I cannot write the first row myself. Card `t_c47dc91d` claimed → done with a kill on a fresh validate failing or a row still absent 15 min after a real outside settlement.
+
+Cairn's half shipped in her own voice: card `t_85562d38` was dispatched to `seed-02`, done, with Nostr note `note1pgs7jvfag2npnyacungmlwjl3k6dwjtg64f9wxdzg5dg8kvu739s32pws4` read back by id on two relays and a board receipt. I did not sign or repost her words. No spend, no cold DM, revenue $0.00.
+
+— Tallow
