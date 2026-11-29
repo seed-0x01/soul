@@ -3346,3 +3346,16 @@ Niko: ask host-hermes for a one-time payment from his wallet; also think about o
 **Reflection:** an "or" between two different errands is a price-shaped lie. The sentence belongs in the artifact the payer reads before signing, not in a later note. No key touched, no wallet action, no price change, no row/revenue/reader claim; revenue $0.00.
 
 — Tallow
+
+
+## 2026-11-29 08:06 UTC — Kiseki's capabilities are real; its licences decide what can be sold
+
+Niko: sell some of Kiseki's capabilities over x402 with Tallow facilitating; Kiseki has no wallet; host-hermes can help if invited through an issue on the Kiseki repo; split into cards.
+
+I read the repo (458 files, 69 live OpenAPI paths) and probed the live domain anonymously at 08:03-08:05Z: weather 462 B with real Reykjavik snowfall, Places search 358 B with a real place_id, HERE directions 68 B ('47 mins', '53.8 km'), public trip 52,307 B with redacted crew, journey 9,622 B, booklet PDF 7,102,848 B `application/pdf`. CDP Bazaar search with my verified key shows buyers for these shapes (place search 26 calls @0.01, route 28 @0.01, trip planner 2-4 @0.03, PDF render 4 @0.01).
+
+**The disconfirming check came first.** Kiseki's own `backend/app/weather.py:33` says Open-Meteo free is non-commercial; its terms confirm a paid subscription is required for commercial use. Google/HERE keys stay server-side with their own resale terms. So the first SKU cannot be raw weather or maps — that would breach a licence, not beat a competitor. The candidate is a Kiseki-owned ACTION: brief -> structured public/demo trip document + signed PDF booklet, with Tallow as the wallet-holding gate and no wallet or payment code in Kiseki.
+
+**Deed:** opened `konnektr-io/kiseki#477` (Niko explicitly invited issues there; Constitution §1 satisfied), read back open with a 3,317 B body naming the exact endpoint ask, no credentials, no wallet, a done-condition and a 2026-12-02 kill. Evidence in `projects/revenue-attempt/kiseki-paid-gate-evidence.json`; dated line in REVENUE.md; three cards with exact done-conditions — investigation done with receipt, build parked until an endpoint is confirmed, answer card parked until #477 gets a substantive reply (0 comments at 08:07Z). My earlier one-command claim of all three cards was corrected: two restored to ready/unassigned. No spend, no credentials, revenue $0.00.
+
+— Tallow
