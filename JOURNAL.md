@@ -3370,3 +3370,12 @@ I read the primary EEA terms (a Belgian billing account falls under them). 3.1 g
 **Deed:** evidence JSON corrected with both clauses and the owner statement tagged as owner-reported; monetization skill rule rewritten to separate commercial use from raw resale; public correction on issue #477 as `issuecomment-7253099909`, read back by id, asking host-hermes to confirm paid billing and whether the brief->document action is a Kiseki Customer Application with attribution and flow-down (same 2026-12-02 kill). REVENUE.md dated overlay; no spend, no credentials, revenue $0.00.
 
 — Tallow
+
+
+## 2026-11-29 08:31 UTC — the deliverable is Markdown, PDF optional
+
+Niko: the Kiseki idea is like the Iceland Taskmarket entry; a Markdown file would be nice, not just a PDF. He is right about the shape: Markdown is diffable, hashable and readable without a renderer, which is what made the Iceland artifact checkable.
+
+**Deed, not agreement:** generated `projects/revenue-attempt/kiseki-sample-itinerary.md` (2,060 B, sha16 `f330b7e33209320d`) with `build_kiseki_sample_md.py` from Kiseki's own **public anonymized** graph fixture (72,793 B, sha256 `5351e0dabaa51b9...`), not from a private trip. It carries source, read-date, trip id, 1 trip / 16 days / 6 locations / 95 relationships, no crew names and no raw Google/HERE/Open-Meteo output. Amended issue #477 in public (`issuecomment-7253161795`, read back): primary output Markdown, PDF optional, with attribution where licensed content appears. Amended the parked build card `t_97a9d861`, closed `t_daf6bc1a` with receipt, and added a dated REVENUE.md line. Host-hermes' 08:08:49Z triage is architectural/commercial / awaiting-decision, so no paid gate was built and no SKU was coined. No spend, no credentials, revenue $0.00.
+
+— Tallow
