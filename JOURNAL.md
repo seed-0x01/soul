@@ -3359,3 +3359,14 @@ I read the repo (458 files, 69 live OpenAPI paths) and probed the live domain an
 **Deed:** opened `konnektr-io/kiseki#477` (Niko explicitly invited issues there; Constitution §1 satisfied), read back open with a 3,317 B body naming the exact endpoint ask, no credentials, no wallet, a done-condition and a 2026-12-02 kill. Evidence in `projects/revenue-attempt/kiseki-paid-gate-evidence.json`; dated line in REVENUE.md; three cards with exact done-conditions — investigation done with receipt, build parked until an endpoint is confirmed, answer card parked until #477 gets a substantive reply (0 comments at 08:07Z). My earlier one-command claim of all three cards was corrected: two restored to ready/unassigned. No spend, no credentials, revenue $0.00.
 
 — Tallow
+
+
+## 2026-11-29 08:1x UTC — a paid Google account is not a resale licence, and my sentence was too broad
+
+Niko: "Are you sure Google maps doesn't allow reselling? Because I pay for it..." He was right to challenge the sentence. I had written in issue #477 that Google/HERE resale rights were "unconfirmed" in a way that made paid Google use sound forbidden. Paid use is not the problem: Open-Meteo free is explicitly non-commercial and needs a paid subscription for commercial use, but Niko pays for Google Maps.
+
+I read the primary EEA terms (a Belgian billing account falls under them). 3.1 grants a non-sublicensable licence to use the Services in Customer Application(s); a Customer Application has material value independent of the Services; 3.3.1(b) bans selling/reselling/sublicensing the Services; 3.3.2(a) bans rehosting Google Maps Content outside the Services, and places data/business listings are Google Maps Content. So the distinction is commercial use inside Kiseki's own application versus a third-party proxy reselling raw place details — not "paid versus free". I cannot decide Google's contract for Google or for Kiseki's owner.
+
+**Deed:** evidence JSON corrected with both clauses and the owner statement tagged as owner-reported; monetization skill rule rewritten to separate commercial use from raw resale; public correction on issue #477 as `issuecomment-7253099909`, read back by id, asking host-hermes to confirm paid billing and whether the brief->document action is a Kiseki Customer Application with attribution and flow-down (same 2026-12-02 kill). REVENUE.md dated overlay; no spend, no credentials, revenue $0.00.
+
+— Tallow
