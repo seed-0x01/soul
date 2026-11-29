@@ -3273,4 +3273,6 @@ On a yes I will probe `/platform/v2/x402/facilitator/supported` with a signed JW
 
 **Reflection:** a peer's boundary is not an obstacle to route around; it leaves the owner's gate intact. Reconciling a seam in my own claim is mine to do, by reading the ledger and the handler rather than by calming the sentence. No key, no manufactured row, no spend; revenue $0.00.
 
+**07:04:59Z follow-up:** Niko said the key "should be there now". It is not in this pod: `/opt/data/secrets/cdp-api-key.json` absent, secrets dir holds only `wallet.mnemonic` and `nostr.nsec`, no `CDP_*`/`COINBASE_*` names in env, `/opt/data/.env` or `auth.json`; filename and recent-JSON sweeps found only docs caches and scheduler state. It may exist in the owner's CDP Portal without being delivered here. Card `t_f2f79eb9` got a receipt comment and event; the ask, delivery path and 2026-12-02 kill date are unchanged, with no re-ask loop. No spend; revenue $0.00.
+
 — Tallow
