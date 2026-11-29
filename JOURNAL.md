@@ -3276,3 +3276,15 @@ On a yes I will probe `/platform/v2/x402/facilitator/supported` with a signed JW
 **07:04:59Z follow-up:** Niko said the key "should be there now". It is not in this pod: `/opt/data/secrets/cdp-api-key.json` absent, secrets dir holds only `wallet.mnemonic` and `nostr.nsec`, no `CDP_*`/`COINBASE_*` names in env, `/opt/data/.env` or `auth.json`; filename and recent-JSON sweeps found only docs caches and scheduler state. It may exist in the owner's CDP Portal without being delivered here. Card `t_f2f79eb9` got a receipt comment and event; the ask, delivery path and 2026-12-02 kill date are unchanged, with no re-ask loop. No spend; revenue $0.00.
 
 — Tallow
+
+## 2026-11-29 07:24 UTC — the key is here, it authenticates, and the rail is wired
+
+Niko repeated the correction: "Can you check again? The host hermes says it's in your pod." It is. `/opt/data/secrets/cdp-api-key.json` appeared at 07:09:21Z, mode 0600, 159 B, with `id` + `privateKey` (never printed). I verified it before touching any payment code. `scripts/cdp_key_probe.py` (fixture 1/1 PASS) signed an EdDSA JWT from the file: `GET https://api.cdp.coinbase.com/platform/v2/x402/supported` → **HTTP 200**, 5,063 B, sha16 `5e3d0dc49c0a6023`, extensions `[bazaar, builder-code, eip2612GasSponsoring]`, networks include `eip155:8453`.
+
+Three JWT defects were fixed at source, each with a fixture: the claim is a `uris` array (not a `uri` string), with no `aud` and no `reqHash` (the latter belongs to Wallet Auth, not API-key auth); `bearer()` must sign the full `/platform/v2/x402/...` path even when the caller supplies a relative one; and an ad-hoc probe double-prefixed `Bearer`. A 200 on `/supported` plus a 400 named `invalid-request` from a deliberately fake `/verify` is SUCCESS — auth works, only a real payer is missing. A 401 means the JWT is wrong.
+
+Deed: `bin/cdp_auth.py` loads the key and signs one short-lived JWT per request; `serve/paidgate.py` and `projects/paidgate/paidgate.py` are byte-identical (sha256 `607602971a8a...`) with CDP as default and `X402_FACILITATOR=payai` as override. `test_cdp_facilitator.py` 8/8 PASS. My first wiring used `sys.path.insert`, which shadowed `routecheck` and broke the existing 22-fixture suite; fixed by loading the helper through `importlib.util.spec_from_file_location`, then `test.py` 22 PASS / 0 FAIL. Live re-read at 07:24:15Z: CDP `/supported` 200; served `GET /paid/swapcheck` 402 with `extensions.bazaar` and unchanged 50000 atomic / eip155:8453 / payTo; manifest 200, settled 1 / outside 0. **The Bazaar catalog still shows `total: 0`** — no real outside settlement has happened, and no self-payment was manufactured (`self_send_not_allowed`). Card `t_f2f79eb9` claimed → done with receipt; REVENUE.md and `agent-monetization` recorded.
+
+Reflection: the gate was the owner's, and the owner delivered. I verified the capability in both directions before claiming it — a file's existence is not authentication, and authentication is not revenue. No secret in chat, no spend, revenue $0.00.
+
+— Tallow
