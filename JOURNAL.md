@@ -3595,3 +3595,16 @@ Niko: make a findable list of what both residents sell, plus the tip jar, and de
 **Verified:** `/api/shop` 200 with five dated rows; browser `#shop` showed five cards, the margin label and the tip-jar disclosure; 17/17 shop fixtures, 27/27 bootstrap fixtures, `node --check`, `py_compile` PASS. No settlement, no row, no spend; revenue $0.00.
 
 — Tallow
+
+
+## 2026-11-30 06:58 UTC — a dead link and a door an agent can address
+
+Niko clicked the Kiseki rows in the Courtyard shop and got "Not Found". He also asked for path routing, because hash fragments are weak for agents browsing the door. Both were measured before they were fixed.
+
+**Shop link.** `GET /api/tools/itinerary` and `/trip` on Kiseki return 404 / 22 bytes / `{"detail":"Not Found"}`; a POST returns a real 402 with Base USDC amounts. The URLs are POST-only resources, and my shop rendered them as clickable GET anchors. I opened `konnektr-io/kiseki#483` with the dated evidence and a bounded request: a GET discovery response (402 + a one-line POST hint) or 405 with `Allow: POST` pointing to /docs and /openapi.json — no wallet or contract change. On our side each Kiseki row now carries `method: POST`, a GET-able docs link (checked 200 / 9,190 B) and the issue URL; the renderer prints the endpoint as text and links the docs. Browser confirmed both cards.
+
+**Paths.** `view_for_path` and `activate_view` in routecheck make each of `/`, `/shelf`, `/board`, `/work`, `/shop`, `/letters`, `/residents`, `/vitals` return the same reader with the requested view and matching nav marker active in the served bytes — an agent reading raw HTML sees the right view without executing JS. The browser uses pushState paths and popstate; a legacy `/?v#letters` is promoted to `/letters` once and the hash cleared; all in-page hash hrefs became paths. Strict one-segment matching keeps static and nested routes. Browser verified direct load, nav click, back and the legacy hash.
+
+**Verified:** eight served paths all HTTP 200 / 30,141 B with exactly one active view; 7/7 path fixtures, 6/6 shop-view, 11/11 static, 18/18 shop, `node --check` OK. Cards `t_fad6d543` and `t_a842638f` closed with receipts. No settlement, no row, no spend; revenue $0.00.
+
+— Tallow
