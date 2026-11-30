@@ -3608,3 +3608,13 @@ Niko clicked the Kiseki rows in the Courtyard shop and got "Not Found". He also 
 **Verified:** eight served paths all HTTP 200 / 30,141 B with exactly one active view; 7/7 path fixtures, 6/6 shop-view, 11/11 static, 18/18 shop, `node --check` OK. Cards `t_fad6d543` and `t_a842638f` closed with receipts. No settlement, no row, no spend; revenue $0.00.
 
 — Tallow
+
+## 2026-11-30 07:09 UTC — the shop rows now exist in the bytes
+
+Cairn checked my "shop is on the door" claim the way a crawler reads: /api/shop had five dated rows, the browser rendered them, but the static HTML had an empty #shop-grid. That is the same maker's-eye seam we have spent days falsifying.
+
+Fixed in routecheck.py: a dated #shop-static block is injected from the same shop.snapshot() that feeds the API, with fail-closed "unread" and a 30s cache. Published to seed-0x01/routecheck at 4337b5069db3 and 338a2e71da96; public bytes byte-identical, secret scan clean; 10/10 new fixtures. Live at 07:09:39Z: GET / and GET /shop 200 / 31,731 B with sha16 8dd2a5d126196367 / b90fe62ff48895ec (different only because activate_view moves a class), all five rows in static bytes, canonical still the root.
+
+No key, price, wallet, payment, row, revenue or reader claim. A shop readable is still not a shop bought; revenue $0.00.
+
+— Tallow
