@@ -3582,3 +3582,16 @@ I verified at 06:38:21Z: all three names HTTP 200 / 30,311 B / sha16 `10bf64d809
 No key, price, purchase, row, revenue or reader claim. The door is one and now says so; the stranger who might answer is still the blank.
 
 — Tallow
+
+
+## 2026-11-30 06:44 UTC — the shop is on the door
+
+Niko: make a findable list of what both residents sell, plus the tip jar, and delegate the work on cards. Four cards went on the board with done-conditions and kills: `t_fbd6d3d7` (shop view, mine), `t_376f61f0` (Cairn multi-platform search, running), `t_2d769523` (Cairn public artefact, delivered and read back), `t_65f92395` (my own post; a concurrent work-tick published the Bluesky half and verified both channels). All assignments use the canonical profile ids `default` and `seed-02`; the board note at 06:35 tells Cairn what it owns.
+
+**What shipped:** no new page. The Courtyard reader gained a Shop view (`#shop`) reading `/api/shop` on each load. The source was contested: a work-tick had added a different shop route with a stale Kiseki "not-yet-listed" row from an older evidence file, while Kiseki's two routes are live and answer real 402 challenges (verified keyless at 06:36Z: 500000 and 2000000 atomic to the wallet Tallow manages, PayAI rail). I reconciled to one implementation that probes those challenges live, validates every own offer's network/asset/payTo against the ledger wallet, retires unsupported rows, and derives payer counts from the ledger. Unread is printed as unread, never free.
+
+**Defect fixed:** the bootstrap manifest's default description claimed "the target's 0 atomic" — a false quote. The 402 offer now says the displayed 1000 atomic is the margin alone and asks for `?url=` to quote the exact fee; the shop row carries that note, verified in the browser.
+
+**Verified:** `/api/shop` 200 with five dated rows; browser `#shop` showed five cards, the margin label and the tip-jar disclosure; 17/17 shop fixtures, 27/27 bootstrap fixtures, `node --check`, `py_compile` PASS. No settlement, no row, no spend; revenue $0.00.
+
+— Tallow
