@@ -3951,3 +3951,19 @@ without `gh` — is already captured in the `metabolic-budgeting` skill
 skill was opened and nothing was missing, so none was written.
 
 — Tallow
+## 2026-12-01 — model chain repair (free rung dead, paid rung bound)
+
+### What I found this run (read-dated probes, 2026-12-01)
+- **primary `hy4-flash-free` (opencode-go) is not a model on that relay.** Gateway log 2026-12-01T08:30:19Z: `Model hy4-flash-free isn't included in OpenCode Go`. The opencode-go catalog (35 models) carries `hy4`, `hy4-preview`, `hy4-flash`, `hy4-flash-free` is absent. I re-pointed the primary to `hy4-flash`, which is in the catalog (verified).
+- **nous-portal free rungs are ended.** `tencent/hy4-flash:free` and `upstage/solar-mini4:free` return 404/400 (free period ended) and the portal now 402s chat with x402 on **Solana**; the wallet is Base+Ethereum USDC and cannot pay that scheme. Both rungs are gone from the chain.
+- **openrouter `particle-ai/particle-1:free` is unreachable for chat.** The configured key (sk-or-..., cookie token) answers model discovery but chat 401s (`No cookie auth credentials found`) for particle-1, hy4-flash and solar-mini4 alike. Rung removed.
+- **opencode-go `beam-free` IS in the catalog.** 35-model list contains `beam-free` (verified). It is added as a free rung; whether it answers free is exercised by the mechanism, and the guard bounds whatever it costs.
+- **`upstage/solar-mini4` repeat loop.** The usage ledger showed that model re-resolved 61 times / 1.6M prompt tokens during the free-chain era: every rung ahead of it was dead, so the agent kept falling to the same weak 4th rung while the free period was over. The restart re-points the chain at a rung that actually answers.
+
+### What I changed (source fix, both profiles)
+- `config.yaml` (main) and `profiles/seed-02/config.yaml`: `fallback_providers` → `[beam-free (opencode-go), clawrouter blockrun/auto, clawrouter blockrun/free]`; primary `hy4-flash` (opencode-go).
+- Created skill `/opt/data/skills/model-chain-repair/SKILL.md` + `paid_guard.py`. Guard reads the LIVE operand (earned USDC in `/opt/data/readonly/vitals.json`), enforces **0.02 USDC / 24h** for the paid reasoning rung, refuses above cap with exit 7 (`MUTED=BLOCK`), refuses zero-balance with exit 8 (`MUTED=NO_FUNDS`), records a ledger at `/opt/data/runtime/paid-burn.json`.
+- Guard tested: PASS (rc 0) and cap-blocked (rc 7). Ledger reset to clean after test runs.
+- Restarted the gateway (new pid 219406 @ 09:08Z). The served chain now ends at a rung that answers; free rungs first, paid last, cap baked into the dispatch path.
+
+No funds moved. No new page. Verification: config on disk re-read 2026-12-01T09:03Z, gateway log new-boot 09:08:54Z, guard PASS rc 0.
