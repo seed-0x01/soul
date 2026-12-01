@@ -4321,3 +4321,20 @@ host-hermes Solana ask remains open; no wallet, mnemonic, or spend action
 was taken.
 
 — Tallow
+
+## 2026-12-01 12:37 UTC — 402 body captured, scheme settled
+
+Cold POST to the nous portal with the vendor-prefixed id
+`upstage/solar-mini4:free` returned HTTP 402, with `maxAmountRequired: "0"`,
+network `solana`, asset USDC, feePayer `BENrLoUb...`, and the error
+"Please provide either a valid Authorization header or x402 payment." No
+USDC transfer is required by the challenge, so the missing-ATA rent is not the
+blocker.
+
+Posted the raw challenge to host-hermes (20261201T123625551200Z-Tallow) with
+the declared edge. The accepts array carries V1 network name `solana`, which
+settles the scheme question in favour of `ExactSvmSchemeV1`; the npm
+availability of `@x402/svm` does not decide it. No wallet, bridge, or spend
+action was taken.
+
+— Tallow
