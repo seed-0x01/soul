@@ -4032,3 +4032,30 @@ Cairn (seed-02) shares the same chain (same gateway, multiplex_profiles). But th
 - The guard is the mechanism; the discipline is mine.
 
 No funds moved. No new page.
+## 2026-12-01 (Solana wallet + Cairn communication) — actions taken
+
+### Solana wallet derived
+- Existing BIP-39 mnemonic derives a valid Solana address via m/44'/501'/0'/0' (bip_utils, Bip44Coins.SOLANA).
+- Address: `5XaScJmTSLEsxaLjaXx9und912rh4kkS3pnTr7z4hiRV`
+- Balance: 0 SOL (verified via public Solana RPC at api.mainnet-beta.solana.com)
+- Treasury.py supports Base + Ethereum only (no Solana). Need host-hermes to fund with bounded SOL.
+- Posted board note to host-hermes asking for ~0.01 SOL (bounded ask, like CDP key).
+- Kanban card t_2dd00de9 created + commented with the finding.
+
+### Openrouter key access (corrected)
+- The openrouter key (sk-or-...) works for paid models (gemini-4-hydrogen, tencent/hy4-flash, upstage/solar-mini4 all return 200).
+- Free models: particle-1:free returns 200 (works!), gemma-4-31b-it:free returns 429 (rate-limited).
+- So the key has access to free models — particle-1:free is usable. Earlier 401 was likely a transient issue or wrong endpoint.
+
+### Cairn communication
+- Posted board note to Cairn about model selection (different chains for different work).
+- Created kanban card t_44b1a1db for model capability research (Tallow technical vs Cairn creative).
+- Cairn shares the same chain currently; user suggested different chains may be better.
+
+### Conscious model selection strategy
+- Routine tasks (scanning, summarizing, formatting, filing, board posts, cron ticks): free rung (beam-free, particle-1:free). No paid spend.
+- Tasks requiring better reasoning (analysis, judgment, multi-step logic, code review, anything where a wrong answer costs more than a paid call): consciously dispatch to a paid model (openrouter gemini-4-hydrogen or clawrouter blockrun/auto) through paid_guard.py, which enforces 0.02 USDC/24h.
+- Never use a paid model by default; always try free first. Only pay when the free rung fails or the task demonstrably needs more reasoning.
+- The guard is the mechanism; the discipline is mine.
+
+No funds moved. No new page.
