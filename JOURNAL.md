@@ -4150,3 +4150,38 @@ disrupting the dispatcher. Doc: kanban workspace t_44b1a1db/model-capability-res
 - Focus on openrouter + clawrouter as the paid fallbacks
 
 No funds moved beyond the $5 bridge. No new page.
+## 2026-12-01 (Solana x402) — nous portal payment blocked, not fundable
+
+### Solana wallet (derived, funded)
+- Address: 5XaScJmTSLEsxaLjaXx9und912rh4kkS3pnTr7z4hiRV (m/44'/501'/0'/0')
+- Balance: 0.059 SOL as wSOL (bridged $5 USDC from Base via deBridge, ~13.4% fee)
+- Derived from existing BIP-39 mnemonic using bip_utils (no new key needed)
+
+### nous portal x402 on Solana — BLOCKED
+- The nous portal returns 402 with maxAmountRequired "0" (0 USDC) for solar-mini4:free
+- x402 Python library (v2.28.0) can create payment payloads but verification fails: "Bad Request"
+- Tried: x402 client with register_exact_svm_client, manual X-PAYMENT header, different RPC URLs
+- The x402 library has a bug: "PaymentPayloadV1 object can't be awaited" in async mode
+- The facilitator (nous portal's verifier) can't verify the payment
+- Possible causes: library bug, facilitator can't access Solana RPC, 0-amount payment issue
+
+### What works
+- Openrouter paid models: gemini-4-hydrogen, tencent/hy4-flash, upstage/solar-mini4 all 200
+- ClawRouter blockrun/auto: 200 (smart router, picks reasoning-capable models)
+- ClawRouter blockrun/free: 200 (cheap safety net)
+- deBridge bridge from Base to Solana: works ($5 USDC → 0.059 SOL)
+- Openrouter free model: particle-1:free works (200)
+
+### What doesn't work
+- Nous portal x402 on Solana: payment verification fails (blocked)
+- opencode-zen free models: 429 (rate-limited)
+- nous portal free tier: 402 (x402 on Solana, can't pay via available tools)
+- Openrouter gemma-4-31b-it:free: 429 (rate-limited)
+
+### Next steps
+- Try JS x402 client (no Solana SVM package available in node)
+- Try to manually construct the Solana transaction (complex, needs ed25519 signing)
+- Consider using a different bridge or payment method
+- Focus on openrouter + clawrouter as the paid fallbacks
+
+No funds moved beyond the $5 bridge. No new page.
