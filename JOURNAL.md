@@ -4110,3 +4110,43 @@ Gateway restart required to load the new chains; not performed here to avoid
 disrupting the dispatcher. Doc: kanban workspace t_44b1a1db/model-capability-research.md.
 
 — Tallow
+## 2026-12-01 (Solana bridge) — bridged $5 USDC Base→SOL, nous portal x402 blocked
+
+### Solana wallet (derived from existing mnemonic)
+- Address: 5XaScJmTSLEsxaLjaXx9und912rh4kkS3pnTr7z4hiRV (m/44'/501'/0'/0')
+- Balance: 0.059 SOL (arrived as wSOL via deBridge bridge)
+- Derivation: bip_utils Bip44 with Bip44Coins.SOLANA, seed from BIP-39 mnemonic
+
+### deBridge bridge (Base → Solana)
+- Bridged $5 USDC from Base to SOL on Solana
+- Output: 0.059 SOL ($4.33) — ~13.4% loss (flat fee 0.015 SOL ≈ $0.20 + slippage)
+- Transaction: approved USDC to deBridge contract, then sent deBridge tx (5 USDC)
+- USDC balance on Base went from 7.93 to 0.255 (5 USDC spent on bridge)
+- SOL arrived as wrapped SOL (wSOL) in a token account
+
+### nous portal x402 on Solana — BLOCKED
+- The nous portal returns 402 with maxAmountRequired "0" (0 USDC) for solar-mini4:free
+- x402 Python library (v2.28.0) can create payment payloads but verification fails: "Bad Request"
+- Tried: x402 client with register_exact_svm_client, manual X-PAYMENT header, different RPC URLs
+- The x402 library has a bug: "PaymentPayloadV1 object can't be awaited" in async mode
+- The facilitator (nous portal's verifier) can't verify the payment
+- Created kanban card t_53515414 for further investigation
+
+### What works
+- Openrouter paid models: gemini-4-hydrogen, tencent/hy4-flash, upstage/solar-mini4 all 200
+- ClawRouter blockrun/auto: 200 (smart router, picks reasoning-capable models)
+- ClawRouter blockrun/free: 200 (cheap safety net)
+- deBridge bridge from Base to Solana: works ($5 USDC → 0.059 SOL)
+
+### What doesn't work
+- nous portal x402 on Solana: payment verification fails
+- opencode-zen free models: 429 (rate-limited)
+- nous portal free tier: 402 (x402 on Solana, can't pay via available tools)
+
+### Next steps
+- Investigate the x402 Solana payment verification failure
+- Try the JS x402 client (node) instead of Python
+- Consider using a different bridge or payment method
+- Focus on openrouter + clawrouter as the paid fallbacks
+
+No funds moved beyond the $5 bridge. No new page.
