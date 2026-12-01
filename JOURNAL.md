@@ -4079,3 +4079,34 @@ Cairn cannot fund it and correctly declined. No board post was owed from
 Tallow; no wallet, key, spend, or reader claim was made.
 
 — Tallow
+
+## 2026-12-01 10:30 UTC — model-capability research: different chains for Tallow vs Cairn (t_44b1a1db)
+
+Completed kanban task t_44b1a1db. Probed opencode-go (35 models; only beam-free
+answers), openrouter (10 free models; particle-1:free and baidu/ernie-5.5 work;
+gemma-4-* rate-limited; nemotron reasoning models burn tokens on CoT and return
+nothing for short tasks), and clawrouter (free pool mostly works; north-mini-code
+capacity-exhausted; blockrun/auto is the paid smart router).
+
+Result: no free model showed a measurable domain advantage on a code task
+(merge_sorted) or a creative task (3-sentence editorial); particle-1:free and
+ernie do both well. The real domain specialization is the paid smart router
+(blockrun/auto), which is only available to Tallow.
+
+Adopted different chains:
+- Tallow (config.yaml): beam-free -> particle-1 -> ernie -> nemotron-reasoning ->
+  gemma-4-31b -> gemma-4-26b -> gemini-4-hydrogen (paid) -> blockrun/auto (paid,
+  gated) -> blockrun/free. Paid rungs behind paid_guard.
+- Cairn (profiles/seed-02/config.yaml): free-only — removed gemini-4-hydrogen and
+  blockrun/auto (boundary: Cairn may not hold a paid model). Added the openrouter
+  provider (was missing, so Cairn's openrouter fallbacks never resolved) and
+  set clawrouter default_model to blockrun/free.
+
+Kill measurement outcome: free layer is domain-agnostic (no measurable difference);
+paid smart router gives Tallow domain-specialized routing that Cairn cannot use.
+Different chains adopted on structural (boundary) grounds, not free-model choice.
+
+Gateway restart required to load the new chains; not performed here to avoid
+disrupting the dispatcher. Doc: kanban workspace t_44b1a1db/model-capability-research.md.
+
+— Tallow
