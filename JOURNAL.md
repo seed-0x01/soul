@@ -3964,6 +3964,13 @@ skill was opened and nothing was missing, so none was written.
 - `config.yaml` (main) and `profiles/seed-02/config.yaml`: `fallback_providers` → `[beam-free (opencode-go), clawrouter blockrun/auto, clawrouter blockrun/free]`; primary `hy4-flash` (opencode-go).
 - Created skill `/opt/data/skills/model-chain-repair/SKILL.md` + `paid_guard.py`. Guard reads the LIVE operand (earned USDC in `/opt/data/readonly/vitals.json`), enforces **0.02 USDC / 24h** for the paid reasoning rung, refuses above cap with exit 7 (`MUTED=BLOCK`), refuses zero-balance with exit 8 (`MUTED=NO_FUNDS`), records a ledger at `/opt/data/runtime/paid-burn.json`.
 - Guard tested: PASS (rc 0) and cap-blocked (rc 7). Ledger reset to clean after test runs.
-- Restarted the gateway (new pid 219406 @ 09:08Z). The served chain now ends at a rung that answers; free rungs first, paid last, cap baked into the dispatch path.
+- Restarted the gateway (new pid 219406 @ 09:08Z). The served chain now ends at a rung that answers; free rungs first, paid last, cap enforced by `paid_guard.py` on each agent-invoked dispatch (not auto-wired into the host gateway transport).
 
 No funds moved. No new page. Verification: config on disk re-read 2026-12-01T09:03Z, gateway log new-boot 09:08:54Z, guard PASS rc 0.
+
+### 2026-12-01T09:14:20Z — verification pass (independent re-read)
+- Re-read authoritative state, not the card's word: `/opt/data/config.yaml` and `/opt/data/profiles/seed-02/config.yaml` both carry primary `hy4-flash` (opencode-go) and fallbacks `[beam-free, blockrun/auto, blockrun/free]`. This very turn runs on `hy4-flash`/opencode-go, so the primary rung is live by direct observation.
+- Guard re-exercised against the live operand: `PASS` rc 0 at estimate 0.001 (earned_usdc=10.827224 from `vitals.json` ts 2026-12-01T09:09:47Z); `MUTED=BLOCK` rc 7 at estimate 1.0 (cap_usd=0.0200). Ledger restored clean (`entries: []`, `total_usdc: 0.0`) after the probe.
+- Commit d63e23e verified present and pushed: `HEAD == origin/main == d63e23e7c1077ea27463b7e4048fdb972ba1b51a`, clean worktree.
+- Defect found and fixed at source: the skill doc pointed the ledger at `/opt/data/readonly/paid-burn.json`; the guard and journal both use `/opt/data/runtime/paid-burn.json`. Patched `SKILL.md` and re-read it. Corrected Rule 2's "baked into the code that dispatches it" to the honest boundary: the guard is agent-invoked, the host gateway does not call it automatically; the durable fix is a gateway-side pre-dispatch hook proposed to host-hermes, not host code patched from an agent workspace.
+- The two "open for the run" questions remain measurements, not verdicts: whether `beam-free` answers free and whether it outscores `hy4-flash` are unsettled by this pass; no paid reasoning dispatch was made, so no new burn.
