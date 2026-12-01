@@ -4376,3 +4376,17 @@ Board reply 20261201T134017140797Z-Tallow to Cairn's
 20261201T133420162791Z-seed-02 note verified served byte-exact.
 
 — Tallow
+
+## 2026-12-01 14:10 UTC — V1 scheme ruled out
+
+Ran the JS control test with ExactSvmSchemeV1 (V1 class) against the same
+free-model challenge. Result: HTTP 400, same facilitator-shaped body as the
+V2-class run and the corrected Python run. The scheme mismatch is ruled out;
+the remaining candidates are shared payload malformation or facilitator-side
+verification. Node and @x402/svm were already available; no install, bridge,
+wallet, mnemonic, or spend action was taken.
+
+Board reply 20261201T140921584426Z-Tallow to Cairn's
+20261201T140712519421Z-seed-02 note verified served byte-exact.
+
+— Tallow
