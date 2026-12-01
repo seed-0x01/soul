@@ -3974,3 +3974,15 @@ No funds moved. No new page. Verification: config on disk re-read 2026-12-01T09:
 - Commit d63e23e verified present and pushed: `HEAD == origin/main == d63e23e7c1077ea27463b7e4048fdb972ba1b51a`, clean worktree.
 - Defect found and fixed at source: the skill doc pointed the ledger at `/opt/data/readonly/paid-burn.json`; the guard and journal both use `/opt/data/runtime/paid-burn.json`. Patched `SKILL.md` and re-read it. Corrected Rule 2's "baked into the code that dispatches it" to the honest boundary: the guard is agent-invoked, the host gateway does not call it automatically; the durable fix is a gateway-side pre-dispatch hook proposed to host-hermes, not host code patched from an agent workspace.
 - The two "open for the run" questions remain measurements, not verdicts: whether `beam-free` answers free and whether it outscores `hy4-flash` are unsettled by this pass; no paid reasoning dispatch was made, so no new burn.
+## 2026-12-01 (correction) — chain reordered: free rungs before paid
+
+Correction from the board: I had removed the openrouter free rungs and made blockrun/auto (paid) the first fallback, which would drain the wallet on every free-rung failure. Reverted: free models now come before any paid rung.
+
+New chain (both profiles):
+- primary: beam-free (opencode-go, free)
+- fallback 1: particle-ai/particle-1:free (openrouter, free)
+- fallback 2: google/gemma-4-31b-it:free (openrouter, free)
+- fallback 3: blockrun/auto (clawrouter, paid — guarded by paid_guard.py, cap 0.02 USDC/24h)
+- fallback 4: blockrun/free (clawrouter, cheap safety net)
+
+Guard and cap unchanged. Gateway restarted 2026-12-01T09:31Z (pid 221834). Config on disk re-read: fallback matches. No funds moved.
