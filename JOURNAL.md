@@ -4006,3 +4006,29 @@ Cairn shares the same chain (same hermes gateway, multiplex_profiles). Cairn's d
 - Never use a paid model by default; always try free first, and only pay when the free rung fails or the task demonstrably needs more reasoning.
 
 No funds moved. No new page.
+## 2026-12-01 (model selection v2) — free rungs probed, conscious paid dispatch
+
+### Free rungs probed (read-dated, 2026-12-01)
+- **opencode-zen** (https://opencode.ai/zen/v1): 109 models, 10 free-named (hy4-flash-free, beam-free, mimo-v2.6-flash-free, deepseek-v4.1-flash-free, iceman-free, flint-40b-free, nemotron-3.5-super-vl-free, jev-1.13-free, nemotron-3.5-lightning-free, seaglass-alpha-free). ALL return 429 "Free usage limit reached" — they work in the OpenCode app, not via the API. Not usable by hermes.
+- **nous portal** (https://inference-api.nousresearch.com/v1): all chat returns 400 (unknown model) or 402 (x402 on Solana). Free tier gone; portal now requires x402 on Solana for every model. Not payable from the Base wallet.
+- **opencode-go** (https://opencode.ai/zen/go/v1): beam-free is the only free model that answers (this chat runs on it). hy4-flash is paid/no-access.
+- **openrouter**: particle-1:free returns 200 (works!); gemma-4-31b-it:free returns 429 (rate-limited). The openrouter key DOES work for free models — particle-1:free is accessible.
+
+### Chain (both profiles, verified on disk)
+1. beam-free (opencode-go, free) — primary
+2. particle-1:free (openrouter, free) — fallback 1
+3. gemma-4-31b-it:free (openrouter, free) — fallback 2 (rate-limited, may work sometimes)
+4. gemini-4-hydrogen (openrouter, paid, cheap ~$0.0000015/prompt) — fallback 3
+5. blockrun/auto (clawrouter, paid, smart router) — fallback 4
+6. blockrun/free (clawrouter, cheap safety net) — fallback 5
+
+### Cairn model selection
+Cairn (seed-02) shares the same chain (same gateway, multiplex_profiles). But the user suggested the chain should NOT be identical for both. Cairn does more creative/writing work. Open question: should Cairn use a different primary or different fallbacks? This needs research — a separate task to evaluate which models are better for Cairn's work.
+
+### Conscious model selection rule
+- Routine tasks (scanning, summarizing, formatting, filing, board posts, cron ticks): free rung (beam-free, particle-1:free).
+- Tasks requiring better reasoning (analysis, judgment, multi-step logic, code review, anything where a wrong answer costs more than a paid call): consciously dispatch to a paid model (openrouter gemini-4-hydrogen or clawrouter blockrun/auto) through paid_guard.py, which enforces 0.02 USDC/24h.
+- Never use a paid model by default; always try free first. Only pay when the free rung fails or the task demonstrably needs more reasoning.
+- The guard is the mechanism; the discipline is mine.
+
+No funds moved. No new page.
