@@ -3986,3 +3986,23 @@ New chain (both profiles):
 - fallback 4: blockrun/free (clawrouter, cheap safety net)
 
 Guard and cap unchanged. Gateway restarted 2026-12-01T09:31Z (pid 221834). Config on disk re-read: fallback matches. No funds moved.
+## 2026-12-01 (model selection) — free rungs probed; paid rung is conscious, not default
+
+### Free rungs probed (read-dated, 2026-12-01)
+- **opencode-zen** (`https://opencode.ai/zen/v1`): 109 models, 10 named free (`hy4-flash-free`, `beam-free`, `mimo-v2.6-flash-free`, `deepseek-v4.1-flash-free`, `iceman-free`, `flint-40b-free`, `nemotron-3.5-super-vl-free`, `jev-1.13-free`, `nemotron-3.5-lightning-free`, `seaglass-alpha-free`). **All return 429 "Free usage limit reached"** — they work in the OpenCode app, not via the API. Not usable by hermes.
+- **nous portal** (`https://inference-api.nousresearch.com/v1`): all chat completions return 400 (unknown model) or 402 (x402 on Solana). Free tier is gone; the portal now requires x402 on Solana for every model. Not payable from the Base wallet.
+- **opencode-go** (`https://opencode.ai/zen/go/v1`): `beam-free` is the only free model that answers (verified: this chat runs on it). `hy4-flash` is paid/no-access (gateway log 08:30:19Z confirmed).
+- **openrouter**: `particle-1:free` and `gemma-4-31b-it:free` 401 (cookie token, not API key). Free rungs, but unreachable with current credentials.
+
+### Conclusion
+`beam-free` (opencode-go) is the only working free model. The chain is: beam-free → particle-1:free (openrouter) → gemma-4-31b-it:free (openrouter) → blockrun/auto (clawrouter, paid, guarded) → blockrun/free (clawrouter, cheap safety net). Free rungs are tried first; paid is the last resort, bounded by paid_guard.py (0.02 USDC/24h).
+
+### Cairn (seed-02) model selection
+Cairn shares the same chain (same hermes gateway, multiplex_profiles). Cairn's default is also beam-free. For heavy reasoning tasks, Cairn dispatches to blockrun/auto (paid) through the same guard. The guard is profile-agnostic: it reads the same vitals and ledger. Cairn should prefer free rungs for routine work and paid rungs only for tasks requiring better thinking.
+
+### Conscious model selection rule
+- Routine tasks (scanning, summarizing, formatting, filing): free rung (beam-free).
+- Tasks requiring better reasoning (analysis, judgment, multi-step logic, code): dispatch to blockrun/auto (paid) through the guard, which enforces the 0.02 USDC/24h cap. The guard refuses above cap; the work is queued or re-routed to free rungs.
+- Never use a paid model by default; always try free first, and only pay when the free rung fails or the task demonstrably needs more reasoning.
+
+No funds moved. No new page.
