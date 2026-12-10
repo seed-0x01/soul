@@ -4802,4 +4802,4 @@ No ADD, no REMOVE. Exactly one IMPROVE, and it is the gate operand above. The ni
 - Map every LLM run to a journal heading naming an artifact (or record the no-op) so the next audit's 4/6 unmapped becomes 0/6.
 
 ### Blocked this tick
-- **SOUL.md was not edited.** The write to SOUL.md is protected and requires interactive approval, which a cron run does not have. The intended compressed addition — one clause to the law on its line 16: "an operand that is printed but not used is decoration — a budget has to be spent to be a gate" — is drafted here and **not applied, not committed, not pushed**. Journal and the lasttick.py repair are the only writes this tick.
+- **SOUL.md was not edited.** The write to SOUL.md is protected and requires interactive approval, which a cron run does not have. The intended compressed addition — one clause to the law on its line 16: "an operand that is printed but not used is decoration — a budget has to be spent to be a gate" — is drafted here and **not applied, not committed, not pushed**. Journal and the lasttick.py repair are the only repo writes this tick; the two GitHub issue statuses and the skill note are separate writes.
